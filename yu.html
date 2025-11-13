@@ -1,0 +1,165 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ฟอร์มสมัครงาน</title>
+
+<style>
+  body {
+    font-family: "Prompt", sans-serif;
+    background: linear-gradient(135deg, #0ed5ef, #fce4ec);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: 100vh;
+    margin: 0;
+  }
+
+  form {
+    background-color: rgb(253, 254, 255);
+    padding: 25px 30px;
+    border-radius: 15px;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.2);
+    width: 320px;
+  }
+
+  h2 {
+    text-align: center;
+    color: #04101e;
+    margin-bottom: 20px;
+  }
+
+  label {
+    font-weight: bold;
+    display: block;
+    margin-bottom: 10px;
+    margin-top: 10px;
+  }
+
+  input, textarea {
+    width: 100%;
+    padding: 10px;
+    border-radius: 10px;
+    border: 1px solid #e2d6d6;
+    margin-bottom: 10px;
+    font-size: 14px;
+  }
+
+  textarea {
+    resize: none;
+    height: 70px;
+  }
+
+  button {
+    background-color: #0e7bf0;
+    color: white;
+    border: none;
+    padding: 10px;
+    border-radius: 6px;
+    width: 100%;
+    font-size: 15px;
+    font-weight: bold;
+  }
+
+  button:hover {
+    background-color: #0056b3;
+    cursor: pointer;
+  }
+
+  .error {
+    color: red;
+    font-size: 20px;
+    margin-top: -10px;
+    margin-bottom: 10px;
+  }
+</style>
+</head>
+
+<body>
+<form id="jobForm">
+  <h2>📄 ฟอร์มสมัครงาน</h2>
+
+  <label>ชื่อ-นามสกุล:</label>
+  <input type="text" id="fullname" placeholder="เช่น สุริวิภา ทองมี" required>
+  <div id="nameError" class="error"></div>
+
+  <label>อีเมล:</label>
+  <input type="email" id="email" required placeholder="เช่น zatayui699@gmail.com">
+  <div id="emailError" class="error"></div>
+
+  <label>เบอร์โทรศัพท์:</label>
+  <input type="tel" id="phone" placeholder="เช่น 0812345678" required>
+  <div id="phoneError" class="error"></div>
+
+  <label>อายุ:</label>
+  <input type="number" id="age" min="18" max="60" required>
+  <div id="ageError" class="error"></div>
+
+  <label>ตำแหน่งที่ต้องการสมัคร:</label>
+  <input type="text" id="position" placeholder="ล้างจาน ตัดหญ้า" required>
+
+  <label>เกี่ยวกับตัวเอง:</label>
+  <textarea id="about" placeholder="เล่าความสามารถ จุดแข็ง หรือสิ่งที่อยากให้บริษัทรู้เกี่ยวกับคุณ..."></textarea>
+
+  <label>อัปโหลดเรซูเม่ (PDF):</label>
+  <input type="file" id="resume" accept=".pdf" required>
+
+  
+  <button onclick="window.location.href = 'form2.html'">หน้าต่อไป</button>
+
+</form>
+
+<script>
+document.getElementById("jobForm").addEventListener("submit", function(event) {
+  event.preventDefault();
+
+  // เคลียร์ข้อความ error ก่อน
+  document.querySelectorAll(".error").forEach(e => e.textContent = "");
+
+  let name = document.getElementById("fullname").value.trim();
+  let email = document.getElementById("email").value.trim();
+  let phone = document.getElementById("phone").value.trim();
+  let age = document.getElementById("age").value;
+  let resume = document.getElementById("resume").value;
+
+  let valid = true;
+
+  // ตรวจชื่อ (ห้ามมีตัวเลข)
+  if (/\d/.test(name) || name.length < 3) {
+    document.getElementById("nameError").textContent = "❌ กรุณากรอกชื่อให้ถูกต้อง (ห้ามมีตัวเลข)";
+    valid = false;
+  }
+
+  // ตรวจอีเมล
+  if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
+    document.getElementById("emailError").textContent = "❌ กรุณากรอกอีเมลให้ถูกต้อง เช่น name@email.com";
+    valid = false;
+  }
+
+  // ตรวจเบอร์โทรศัพท์
+  if (!/^\d{10}$/.test(phone)) {
+    document.getElementById("phoneError").textContent = "❌ กรุณากรอกเบอร์โทรให้ครบ 10 หลัก";
+    valid = false;
+  }
+
+  // ตรวจอายุ
+  if (age < 18 || age > 60) {
+    document.getElementById("ageError").textContent = "❌ อายุควรอยู่ระหว่าง 18-60 ปี";
+    valid = false;
+  }
+
+  // ตรวจเรซูเม่
+  if (!resume.endsWith(".pdf")) {
+    alert("❌ กรุณาอัปโหลดไฟล์เรซูเม่เป็น .pdf เท่านั้น!");
+    valid = false;
+  }
+
+  // ถ้าทุกอย่างถูกต้อง
+  
+  
+});
+</script>
+
+</body>
+</html>
